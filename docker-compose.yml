@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: export_questions_with_mistral
+    stdin_open: true      
+    tty: true            
+    command:
+      - /bin/bash
+      - -c
+      - |
+        export PATH="/root/.local/bin:$PATH"
+        poetry install --no-root
+        bash
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    environment:
+      - PYTHONPATH=/workspace
+      - MISTRAL_API_KEY=YOUR-MISTRAL-API-GOES-HERE
